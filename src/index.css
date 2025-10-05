@@ -1,0 +1,13 @@
+/* Add to src/index.css */
+.class-pic {
+  width: 100%;
+  aspect-ratio: 16/9;  /* Change this value (e.g., 1/1 for square) */
+  object-fit: cover;   /* Or 'contain' for full image visibility */
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.portrait-pic {
+  aspect-ratio: 3/4;   /* For tall class photos */
+  object-fit: contain;
+}

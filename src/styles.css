@@ -1,0 +1,131 @@
+/* styles.css */
+/* Step 2: Hide Both Vertical and Horizontal Scrollbars Completely */
+
+/* Reserve space for vertical scrollbar to prevent layout shifts (no "page moving") */
+html {
+  overflow-y: scroll;  /* Always reserve vertical space (invisible bar) */
+  overflow-x: hidden;  /* Prevent any horizontal scrolling/overflow */
+  scroll-behavior: smooth;  /* Smooth scrolling (keeps UX nice) */
+}
+
+body {
+  overflow-y: auto;   /* Uses html's reserved space for vertical scroll */
+  overflow-x: hidden; /* Hide and prevent horizontal scroll */
+  padding-right: 0 !important;  /* No right padding shift */
+  margin-right: 0 !important;
+  width: 100vw;       /* Full viewport width, no overflows */
+}
+
+/* Chrome/Safari/Edge: Hide ALL scrollbars (vertical + horizontal) */
+::-webkit-scrollbar {
+  display: none !important;  /* Completely hide the bar */
+  width: 0 !important;       /* Zero width for vertical */
+  height: 0 !important;      /* Zero height for horizontal */
+}
+
+::-webkit-scrollbar-track {
+  display: none !important;
+}
+
+::-webkit-scrollbar-thumb {
+  display: none !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  display: none !important;  /* No hover visibility */
+}
+
+/* Firefox: Hide scrollbars */
+html {
+  scrollbar-width: none;  /* 'none' hides completely */
+}
+
+/* IE/Edge Legacy: Hide scrollbars */
+body {
+  -ms-overflow-style: none;  /* Hides both vertical and horizontal */
+}
+
+/* Ensure no other elements show scrollbars (e.g., sliders, modals) */
+.feedback-slider::-webkit-scrollbar,
+.container::-webkit-scrollbar,
+main::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Global: Prevent any accidental horizontal overflow */
+* {
+  box-sizing: border-box;  /* Includes padding/borders in width */
+}
+
+/* Optional: Hide scrollbars on all scrollable elements */
+[style*="overflow"]::-webkit-scrollbar {
+  display: none !important;
+}
+
+body, html, #root {
+  margin: 0; padding: 0; height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+footer {
+  flex-shrink: 0;
+  background-color: #0a2540;
+  color: white;
+  padding: 1rem 2rem;
+  text-align: center;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+  background-color: #3b82f6;
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #2563eb;
+}
+
+a {
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Scrollbar for feedback slider */
+.feedback-slider::-webkit-scrollbar {
+  height: 8px;
+}
+
+.feedback-slider::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  main {
+    padding: 1rem;
+  }
+}

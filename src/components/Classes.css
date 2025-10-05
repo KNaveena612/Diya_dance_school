@@ -1,0 +1,60 @@
+.classes-section {
+  margin-top: 3rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.classes-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* ✅ 3 per row on large screens */
+  gap: 1.5rem;
+  justify-items: center;
+  padding: 1rem;
+}
+
+/* ✅ Tablet view — 2 per row */
+@media (max-width: 900px) {
+  .classes-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ✅ Mobile view — 1 per row */
+@media (max-width: 600px) {
+  .classes-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.class-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  max-width: 320px;
+}
+
+.class-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.class-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+h3 {
+  margin: 0.5rem 0;
+  font-size: 1.2rem;
+}
